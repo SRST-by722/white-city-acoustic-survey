@@ -1,0 +1,19 @@
+White City — Office acoustic survey
+
+Extract this folder. Open index.html in a browser and press Play. All content
+is stored locally. The MP4 in the same folder plays on its own.
+
+Four simulated aircraft launch from their docks, hover to exchange sounds,
+then return and recharge. Choose Follow aircraft for a close-up or Survey room
+for all four. Scrub the clock or change speed during the replay.
+
+Compare True field, Reconstruction and Error. The coloured maps show the
+completed survey. Gray hatching means too few sound paths cross a cell to
+recover a local value. In Methods & assumptions, errors are reported for
+covered cells and for all air cells. Switch to Horizontal air speed to see
+the horizontal flow directions on the truth and reconstruction maps.
+
+A fixed synthetic temperature and airflow field drives a 3D wave equation.
+A separate 2D model estimates temperature and horizontal wind from reciprocal
+pulse times. The layout, flight and fields are illustrative. Distances are
+in office-local metres. No measured room data are used.

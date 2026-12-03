@@ -1,0 +1,1 @@
+White City Office Studio conceptual office by Yueyan Li. Office v2 includes illustrative people and motion. Three.js is included under the MIT licence in THREE-LICENSE.txt. Synthetic layers and aircraft are generated for the White City acoustic survey demonstration, using RAMU-5/WavePde-UAV-Path-Model at e51f072b35038c151fbeaaf97a94895682d99eba. No survey or physical flight.
