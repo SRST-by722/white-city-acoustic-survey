@@ -4,4 +4,6 @@
 
 Four simulated drones fly through Yueyan Li’s White City Office Studio concept, exchange sound pulses and return to their charging docks. WavePde simulates how those pulses travel through a prescribed temperature and airflow field. A separate reconstruction uses the travel times to estimate temperature and horizontal air speed.
 
+In this demo, a greedy scheduler selects survey locations to improve acoustic coverage while accounting for battery charge and dock capacity. The final system will use FieldFleet for drone scheduling.
+
 The office layout, flights and fields are illustrative. The demonstration uses no physical flights or measured room data. Three.js is distributed under the MIT licence. See [sources](SOURCES.txt) and the [Three.js licence](THREE-LICENSE.txt).
