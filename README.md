@@ -1,9 +1,7 @@
 # White City office acoustic survey
 
-[Open the interactive survey](https://srst-by722.github.io/white-city-acoustic-survey/) · [Download the 1080p video](https://github.com/SRST-by722/white-city-acoustic-survey/releases/download/demo-007/White-City-acoustic-survey-1080p.mp4)
+Eight palm-sized aircraft fly through the corridors and rooms of a concept office designed by Yueyan Li. Press Play to follow the survey and compare the prescribed temperature and airflow with estimates from simulated sound travel times. The map shows estimates only where sound paths provide enough coverage.
 
-Four simulated drones fly through Yueyan Li’s White City Office Studio concept, exchange sound pulses and return to their charging docks. WavePde simulates how those pulses travel through a prescribed temperature and airflow field. A separate reconstruction uses the travel times to estimate temperature and horizontal air speed.
+The office layout, open doors, people, flights and acoustic measurements are illustrative. This version uses a coverage-first scheduler, WavePde for wind-aware routes and sound propagation, and illustrative temperature and airflow fields. Three.js is distributed under the MIT license.
 
-In this demo, a greedy scheduler selects survey locations to improve acoustic coverage while accounting for battery charge and dock capacity. The final system will use FieldFleet for drone scheduling.
-
-The office layout, flights and fields are illustrative. The demonstration uses no physical flights or measured room data. Three.js is distributed under the MIT licence. See [sources](SOURCES.txt) and the [Three.js licence](THREE-LICENSE.txt).
+[Open the survey](https://srst-by722.github.io/white-city-acoustic-survey/) · [Meeting guide](CONFERENCE-GUIDE.txt) · [Download the 1080p recording](https://github.com/SRST-by722/white-city-acoustic-survey/releases/download/demo-008/White-City-floor-acoustic-survey-1080p.mp4)
