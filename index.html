@@ -21,14 +21,14 @@ footer{padding:.55rem .85rem;margin:0 6px 5px}#clock{font-variant-numeric:tabula
 <style>.simBadge{position:absolute;right:8px;top:8px;background:#fffef1e8;color:#29443e;padding:.25em .55em;border-radius:.4em;font:11px system-ui;pointer-events:none}
     .ramp{height:7px;background:linear-gradient(90deg,#244e7e,#27939f 36%,#f6c765 73%,#a44031);border-radius:3px}
     .card p{margin:.4em 0}.card a{color:#075a54}
-    @media(max-width:700px){#panel{top:32px;max-height:calc(100% - 44px)}} </style><style>.slice-control{display:grid;gap:3px;margin:5px 0}.slice-control>div{display:flex;align-items:center;gap:8px}.slice-control input[type=range]{flex:1;min-width:64px}.slice-control output{min-width:5em;font-variant-numeric:tabular-nums}#panel{max-height:calc(100% - 68px);overflow:auto} .controls:has(.slice-control){display:block}</style><style>#profiles{position:absolute;right:12px;bottom:8px;width:min(560px,calc(100% - 385px));padding:6px 12px;background:#fcfcf8f5;border:1px solid #a9b8b0;border-radius:8px;pointer-events:none}#profiles figure{margin:2px 0}#profiles figcaption{font-size:13px;font-weight:630}#profiles svg{display:block;width:100%;font:11px system-ui;fill:#263f3b}#profiles image{image-rendering:pixelated}@media(max-width:700px){#profiles{width:calc(100% - 16px);right:8px;max-height:31%;overflow:auto;pointer-events:auto}.card[open]{max-height:54%!important;z-index:2}#profiles svg{max-height:11vh}}</style></head>
+    @media(max-width:700px){#panel{top:32px;max-height:calc(100% - 44px)}} </style><style>.slice-control{display:grid;gap:3px;margin:5px 0}.slice-control>div{display:flex;align-items:center;gap:8px}.slice-control input[type=range]{flex:1;min-width:64px}.slice-control output{min-width:5em;font-variant-numeric:tabular-nums}#panel{max-height:calc(100% - 68px);overflow:auto} .controls:has(.slice-control){display:block}</style><style>#profiles{position:absolute;right:12px;bottom:8px;width:min(560px,calc(100% - 385px));padding:6px 12px;background:#fcfcf8f5;border:1px solid #a9b8b0;border-radius:8px;pointer-events:none}#profiles figure{margin:2px 0}#profiles figcaption{font-size:13px;font-weight:630}#profiles svg{display:block;width:100%;font:11px system-ui;fill:#263f3b}#profiles image{image-rendering:pixelated}@media(max-width:700px){#profiles{width:calc(100% - 16px);right:8px;max-height:31%;overflow:auto;pointer-events:auto}.card[open]{max-height:54%!important;z-index:2}#profiles svg{max-height:11vh}}</style><style>.marks,.rangeInputs,.rangeActions{display:flex;align-items:center;gap:6px;margin:5px 0}.rangeInputs label{flex:1;min-width:0}.rangeInputs input{width:100%;box-sizing:border-box}.marks label{display:flex;align-items:center}.rangeActions button{padding:3px 8px}#scaleError{color:#842f20}#speedPreset[hidden]{display:none}</style></head>
 <body>
 <main><div id="stage"><canvas aria-label="Office floor and simulated survey aircraft"></canvas>
 <aside id="profiles" aria-label="Vertical section profiles" hidden></aside><span class="simBadge">Simulated flights and measurements</span><details class="card" id="panel" open><summary>White City · Acoustic survey</summary>
 <p>Neural Physics simulation (Boyang Chen), snapshot 040000. Occupants in the snapshot are at 2 s. The fields stay fixed during the flight replay.</p>
 <section class="controls"><label>View <select id="view"><option value="">Whole floor</option></select></label>
 <label class="round-choice">Survey round <select id="round"><option value="">Choose a round</option></select></label></section>
-<section class="controls"><label>Layer <select id="layer009"><option value="velocity">Air velocity</option><option value="speed">Air speed</option><option value="temperature">Temperature</option><option value="humidity">Relative humidity</option><option value="co2">CO₂</option><option value="q">Q criterion</option><option value="vorticity">Vorticity magnitude</option></select></label><div class="slice-control"><label><input id="horizontalOn" type="checkbox" checked> Horizontal · height</label><div><input id="height009" type="range" aria-label="Horizontal · height"><output id="horizontalValue" for="height009"></output></div></div><div class="slice-control"><label><input id="eastWestOn" type="checkbox" > East–west · north position</label><div><input id="northPos" type="range" aria-label="East–west · north position"><output id="northValue" for="northPos"></output></div></div><div class="slice-control"><label><input id="northSouthOn" type="checkbox" > North–south · east position</label><div><input id="eastPos" type="range" aria-label="North–south · east position"><output id="eastValue" for="eastPos"></output></div></div><button type="button" id="sideCut">Side view</button></section><div class="ramp"></div><p>Slice heights are cell centres relative to the model datum. Floor height is uncertain by one cell (0.11 m).</p><p>One snapshot (step 40000; occupants at 2 s) shows the spatial temperature profile, not how stratification builds up over time. Air temperature in this snapshot spans about 20.00–20.18 °C.</p><p>We calculated Q and vorticity magnitude from Boyang Chen’s velocity snapshot. Centred differences use air cells with six air neighbours, excluding walls and people. The same colour limits apply in all three planes.</p><p id="scale009"></p><p id="vectorNote">Arrows and moving tracers show velocity projected onto each visible plane. Shading shows the full 3D air speed.</p><p><a href="acoustics.html">Acoustic reconstruction · earlier test field</a></p><details><summary>Results and assumptions</summary><div id="metrics"></div></details></details>
+<section class="controls"><label>Layer <select id="layer009"><option value="velocity">Air velocity</option><option value="speed">Air speed</option><option value="temperature">Temperature</option><option value="humidity">Relative humidity</option><option value="co2">CO₂</option><option value="q">Q criterion</option><option value="vorticity">Vorticity magnitude</option></select></label><div class="marks"><label><input id="arrowToggle" type="checkbox" checked> Arrows</label><label><input id="lineToggle" type="checkbox" checked> Streamlines</label></div><label>Arrow spacing <select id="density"><option value="original">Original · about 1.9 m</option><option selected value="medium">Medium · 0.9 m</option><option value="dense">Dense · 0.45 m</option></select></label><form id="scaleForm"><div class="rangeInputs"><label>Minimum <input id="scaleMin" type="number" required step="any"></label><label>Maximum <input id="scaleMax" type="number" required step="any"></label></div><div class="rangeActions"><button>Apply</button><button id="scaleReset" type="button">Reset</button><button id="speedPreset" type="button">0–1.0 m/s</button></div><output id="scaleError" role="status"></output></form><div class="slice-control"><label><input id="horizontalOn" type="checkbox" checked> Horizontal · height</label><div><input id="height009" type="range" aria-label="Horizontal · height"><output id="horizontalValue" for="height009"></output></div></div><div class="slice-control"><label><input id="eastWestOn" type="checkbox" > East–west · north position</label><div><input id="northPos" type="range" aria-label="East–west · north position"><output id="northValue" for="northPos"></output></div></div><div class="slice-control"><label><input id="northSouthOn" type="checkbox" > North–south · east position</label><div><input id="eastPos" type="range" aria-label="North–south · east position"><output id="eastValue" for="eastPos"></output></div></div><button type="button" id="sideCut">Side view</button></section><div class="ramp"></div><p>Slice heights are cell centres relative to the model datum. Floor height is uncertain by one cell (0.11 m).</p><p>One snapshot (step 40000; occupants at 2 s) shows the spatial temperature profile, not how stratification builds up over time. Air temperature in this snapshot spans about 20.00–20.18 °C.</p><p>We calculated Q and vorticity magnitude from Boyang Chen’s velocity snapshot. Centred differences use air cells with six air neighbours, excluding walls and people. The same colour limits apply in all three planes.</p><p id="scale009"></p><p id="vectorNote">Arrows and streamlines follow the velocity projected onto each plane. For this single, fixed snapshot, streaklines and streamlines coincide; tracer motion shows direction only.</p><p><a href="acoustics.html">Acoustic reconstruction · earlier test field</a></p><details><summary>Results and assumptions</summary><div id="metrics"></div></details></details>
 <output id="message" role="status">Opening office…</output></div>
 <div><aside id="uncertainty" hidden><strong id="errorHeading"></strong><p id="idealError"></p><p id="perturbedError"></p></aside><footer class="controls"><button id="play" disabled>Play</button><label>Speed <select id="speed"><option>1×</option><option selected>3×</option><option>5×</option></select></label><input id="timeline" type="range" min="0" value="0" step="0.05" aria-label="Survey time"><output id="clock">00:00</output><output id="fleet"></output></footer></div></main>
 <script>
@@ -227,26 +227,28 @@ async function display() {
   lineGeo.setAttribute('position',new T.BufferAttribute(linePositions,3));
   const pulse=new T.LineSegments(lineGeo,new T.LineBasicMaterial({color:0xffb726,depthTest:true}));
   pulse.frustumCulled=false;scene.add(pulse);
-const configs={"bounds":{"speed":[0,0.21794381737709045],"temperature":[20.0,20.18075942993164],"humidity":[45.180057525634766,49.9999885559082],"co2":[421.1162109375,462.1669006347656],"q":[-0.4580148160457611,0.4580148160457611],"vorticity":[0,2.031846046447754]},"extent":{"h":[13,45],"ew":[17,495],"ns":[27,481]},"origin":[-2.97,-1.65,-1.32],"spacing":0.11,"original":[16,21,26,31,35,39,42],"baselineMax":1.555915117263794};
+const configs={"bounds": {"speed": [0, 0.21794381737709045], "temperature": [20.0, 20.18075942993164], "humidity": [45.180057525634766, 49.9999885559082], "co2": [421.1162109375, 462.1669006347656], "q": [-0.4580148160457611, 0.4580148160457611], "vorticity": [0, 2.031846046447754]}, "extent": {"h": [13, 45], "ew": [17, 495], "ns": [27, 481]}, "origin": [-2.97, -1.65, -1.32], "spacing": 0.11, "original": [16, 21, 26, 31, 35, 39, 42], "baselineMax": 1.555915117263794, "domains": {"speed": [3.202881998731755e-05, 1.590411901473999], "temperature": [20.0, 20.181629180908203], "humidity": [45.03972244262695, 49.9999885559082], "co2": [420.2462158203125, 462.1872863769531], "q": [-49.02565002441406, 9.1], "vorticity": [5.834652984049171e-05, 10.333898544311523]}, "componentEncoding": "little-endian float32", "fieldOrder": ["speed", "temperature", "humidity", "co2", "q", "vorticity"]};
 const step=configs.spacing,[east0,north0,z0]=configs.origin;
 const zMin=configs.extent.h[0], zCount=configs.extent.h[1]-zMin+1;
 const centre=(origin,index)=>origin+(index+.5)*step;
 const planes={}, downloads=new Map(), cached=new Map(), counters={h:0,ew:0,ns:0};
 const activeRequests=new Map();
-window.acceptSection=(key,value)=>{
-  if(!activeRequests.has(key))return;
-  cached.delete(key);cached.set(key,value);
-  if(cached.size>8)cached.delete(cached.keys().next().value);
-  activeRequests.get(key)(value);
+window.acceptSection=async(key,encoded)=>{
+  const pending=activeRequests.get(key);if(!pending)return;
+  try {
+    const value=await unpack(key,encoded);
+    cached.set(key,value);if(cached.size>8)cached.delete(cached.keys().next().value);
+    pending.resolve(value);
+  } catch(error){pending.reject(error);}
 };
 function loadSection(key){
   if(cached.has(key))return Promise.resolve(cached.get(key));
   if(downloads.has(key))return downloads.get(key);
   const req=new Promise((resolve,reject)=>{
     const tag=document.createElement('script');
-    activeRequests.set(key,resolve);
+    activeRequests.set(key,{resolve,reject});
     tag.src='data/'+key+'.js';
-    tag.onload=()=>{tag.remove();if(!cached.has(key))reject(Error('Missing slice '+key));};
+    tag.onload=()=>tag.remove();
     tag.onerror=()=>{tag.remove();reject(Error('Cannot load slice '+key));};
     document.head.append(tag);
   }).finally(()=>{downloads.delete(key);activeRequests.delete(key);});
@@ -276,39 +278,156 @@ function planeSpec(axis,i){
   };
   return {point,a,b,n,a0,b0,width:512,height:vertical?zCount:512};
 }
-function makeVectors(data,s,group){
-  const bits=atob(data.airBits),strokes=[],traces=[];
-  const air=(x,y)=>{
-    const col=Math.floor((x-s.a0)/step),row=Math.floor((y-s.b0)/step);
-    const idx=row*s.width+col;
-    return col>=0&&row>=0&&col<s.width&&row<s.height&&!!(bits.charCodeAt(idx>>3)&(1<<(idx%8)));
-  };
-  const clear=(a,b)=>{
-    const count=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.012)+1;
-    for(let j=0;j<=count;j++)if(!air(a[0]+(b[0]-a[0])*j/count,a[1]+(b[1]-a[1])*j/count))return false;
-    return true;
-  };
-  function segment(dest,a,b){dest.push(...s.point(...a,.008),...s.point(...b,.008));}
-  function add(dest,color){
-    const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(dest,3));
-    const obj=new T.LineSegments(geo,new T.LineBasicMaterial({color,depthWrite:false}));obj.renderOrder=3;group.add(obj);
+const scalarKey=()=>el('layer009').value==='velocity'?'speed':el('layer009').value;
+const limits=Object.fromEntries(Object.entries(configs.bounds).map(([k,v])=>[k,[...v]]));
+const palettes={
+  q:[[0,[46,83,143]],[.5,[248,247,241]],[1,[166,51,56]]],
+  vorticity:[[0,[248,246,253]],[.5,[158,148,202]],[1,[64,38,107]]]
+};
+const thermal=[[0,[36,78,126]],[.36,[39,147,159]],[.73,[246,199,101]],[1,[164,64,49]]];
+function palette(key,frac){
+  const stops=palettes[key]||thermal;
+  if(frac<=0)return stops[0][1];
+  if(frac>=1)return stops.at(-1)[1];
+  const i=stops.findIndex(([s])=>s>=frac),[a,from]=stops[i-1],[b,to]=stops[i];
+  return from.map((v,c)=>Math.trunc(v+(to[c]-v)*(frac-a)/(b-a)));
+}
+const luts=new Map();
+function lookup(key){
+  const [min,max]=limits[key],[lo,hi]=configs.domains[key],name=key+','+min+','+max;
+  if(luts.get(key)?.name===name)return luts.get(key).lut;
+  const lut=new Uint8Array(65536*4);
+  for(let code=0;code<65535;code++){
+    const value=lo+code*((hi-lo)/65534);
+    const rgb=palette(key,(value-min)/(max-min));
+    lut.set(rgb,4*code);lut[4*code+3]=255;
   }
-  for(const [x,y,u,v] of data.arrows){
-    const speed=Math.hypot(u,v);if(speed<.001)continue;
-    const dx=u/speed,dy=v/speed,len=.15+.72*Math.min(1,speed/configs.bounds.speed[1]);
-    const tail=[x,y],tip=[x+dx*len,y+dy*len];
+  luts.set(key,{name,lut});return lut;
+}
+async function unpack(key,encoded){
+  const compressed=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  const raw=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
+  const n=512*(key.startsWith('h-')?512:zCount);
+  if(raw.byteLength!==n*20)throw Error('Incomplete section '+key);
+  const scalars={};configs.fieldOrder.forEach((field,i)=>scalars[field]=new Uint16Array(raw,i*2*n,n));
+  return {scalars,u:new Float32Array(raw,12*n,n),v:new Float32Array(raw,16*n,n)};
+}
+function colourTexture(data,key,spec){
+  const canvas=document.createElement('canvas');canvas.width=spec.width;canvas.height=spec.height;
+  const ctx=canvas.getContext('2d'),img=ctx.createImageData(canvas.width,canvas.height);
+  const lut=new Uint32Array(lookup(key).buffer),pixels=new Uint32Array(img.data.buffer);
+  for(let y=0;y<canvas.height;y++){
+    const offset=(canvas.height-1-y)*canvas.width,src=y*canvas.width;
+    for(let x=0;x<canvas.width;x++)pixels[offset+x]=lut[data.scalars[key][src+x]];
+  }
+  ctx.putImageData(img,0,0);
+  return new T.CanvasTexture(canvas);
+}
+function makeVectors(data,s,group,vertical){
+  const arrows=el('arrowToggle').checked,lines=el('lineToggle').checked;
+  const density=el('density').value;
+  const stride={original:vertical?16:17,medium:8,dense:4}[density];
+  const strideY=vertical?{original:4,medium:3,dense:2}[density]:stride;
+  const strokes=[],bands=[],cores=[],heads=[],paths=[];
+  const valid=(x,y)=>x>=0&&y>=0&&x<s.width&&y<s.height&&data.scalars.speed[y*s.width+x]!==65535;
+  function cell(x,y){return [Math.floor((x-s.a0)/step),Math.floor((y-s.b0)/step)];}
+  function clear(a,b){
+    const delta=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const checks=Math.ceil(delta/.016);
+    for(let j=0;j<=checks;j++)if(!valid(...cell(a[0]+(b[0]-a[0])*j/checks,a[1]+(b[1]-a[1])*j/checks)))return false;
+    return true;
+  }
+  const seg=(a,b)=>strokes.push(...s.point(...a,.012),...s.point(...b,.012));
+  let arrowCount=0;
+  if(arrows)for(let y=vertical?2:10;y<s.height;y+=strideY)for(let x=10;x<s.width;x+=stride){
+    if(!valid(x,y))continue;
+    const i=y*s.width+x,u=data.u[i],v=data.v[i],speed=Math.hypot(u,v);if(speed<.001)continue;
+    const dx=u/speed,dy=v/speed;
+    const len=(.15+.72*Math.min(1,speed/configs.bounds.speed[1]))*stride/(vertical?16:17);
+    const tail=[s.a0+(x+.5)*step,s.b0+(y+.5)*step],tip=[tail[0]+dx*len,tail[1]+dy*len];
     const wings=[-1,1].map(sign=>[tip[0]-.30*len*dx+sign*.18*len*dy,tip[1]-.30*len*dy-sign*.18*len*dx]);
     if(!clear(tail,tip)||!wings.every(w=>clear(tip,w)))continue;
-    segment(strokes,tail,tip);for(const w of wings)segment(strokes,tip,w);
+    seg(tail,tip);wings.forEach(w=>seg(tip,w));arrowCount++;
   }
-  for(const path of data.lines)for(let j=1;j<path.length;j++)segment(traces,path[j-1],path[j]);
-  add(traces,0x77dae5);add(strokes,0x152635);
-  const geo=new T.BufferGeometry(),attr=new T.Float32BufferAttribute(new Float32Array(3*data.lines.length),3);
-  geo.setAttribute('position',attr);
-  const moving=new T.Points(geo,new T.PointsMaterial({size:.075,color:0xffffff,depthWrite:false}));
-  moving.frustumCulled=false;moving.renderOrder=4;group.add(moving);
-  return attr;
+  // All paths follow the in-plane velocity at the current cell, in metres.
+  const seedX=vertical?16:26,seedY=vertical?4:26;
+  if(lines)for(let y=vertical?2:10;y<s.height;y+=seedY)for(let x=10;x<s.width;x+=seedX){
+    if(!valid(x,y)||(Math.floor(x/seedX)+Math.floor(y/seedY))%2)continue;
+    const points=[[s.a0+(x+.5)*step,s.b0+(y+.5)*step]];
+    for(let j=0;j<(vertical?60:300);j++){
+      const prev=points.at(-1),[cx,cy]=cell(...prev),idx=cy*s.width+cx;
+      const u=data.u[idx],v=data.v[idx],speed=Math.hypot(u,v);if(speed<.001)break;
+      const next=[prev[0]+.033*u/speed,prev[1]+.033*v/speed],[nx,ny]=cell(...next);
+      if(!valid(nx,ny)||!valid(cx,ny)||!valid(nx,cy))break;
+      points.push(next);
+    }
+    if(points.length<=3)continue;
+    paths.push(points);
+    // Join a two-sided ribbon in the slice plane. Its width is independent of WebGL lineWidth.
+    // Every measured integration step stays in paths. Merge straight runs only for the mesh.
+    const draw=points.filter((p,j)=>{
+      if(vertical||j===0||j===points.length-1)return true;
+      const a=points[j-1],b=points[j+1];
+      return Math.abs((p[0]-a[0])*(b[1]-p[1])-(p[1]-a[1])*(b[0]-p[0]))>1e-10;
+    });
+    function ribbon(out,halfWidth,offset){
+      let last;
+      for(let j=0;j<draw.length;j++){
+        const p=draw[j],a=draw[Math.max(0,j-1)],b=draw[Math.min(j+1,draw.length-1)];
+        const dx=b[0]-a[0],dy=b[1]-a[1],scale=halfWidth/(Math.hypot(dx,dy)||1);
+        const edge=[s.point(p[0]-dy*scale,p[1]+dx*scale,offset),s.point(p[0]+dy*scale,p[1]-dx*scale,offset)];
+        if(last)out.push(...last[0],...last[1],...edge[0],...edge[0],...last[1],...edge[1]);
+        last=edge;
+      }
+    }
+    ribbon(bands,vertical?.034:.102,.009);
+    if(!vertical){
+      ribbon(cores,.045,.010);
+      // Repeated directional tips keep the sense of flow readable even when replay is paused.
+      for(let j=20;j<points.length;j+=78){
+        const p=points[j],a=points[j-1],dx=(p[0]-a[0])/.033,dy=(p[1]-a[1])/.033;
+        const left=[p[0]-.34*dx-.20*dy,p[1]-.34*dy+.20*dx],right=[p[0]-.34*dx+.20*dy,p[1]-.34*dy-.20*dx];
+        if(clear(left,p)&&clear(p,right)&&clear(right,left))heads.push(...s.point(...left,.011),...s.point(...right,.011),...s.point(...p,.011));
+      }
+    }
+  }
+  function geometry(pos){
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));return g;
+  }
+  if(strokes.length){const o=new T.LineSegments(geometry(strokes),new T.LineBasicMaterial({color:0x152635,transparent:true,depthWrite:false}));o.renderOrder=4;group.add(o);}
+  function strip(vertices,colour,order){
+    if(!vertices.length)return;
+    const o=new T.Mesh(geometry(vertices),new T.MeshBasicMaterial({color:colour,side:T.DoubleSide,transparent:true,depthWrite:false}));
+    o.renderOrder=order;group.add(o);
+  }
+  strip(bands,vertical?0x29ced8:0x253743,3);strip(cores,0xfffcf1,3.1);strip(heads,0x172530,3.2);
+  let attr=null;
+  if(paths.length){
+    const g=new T.BufferGeometry();attr=new T.Float32BufferAttribute(new Float32Array(paths.length*3),3);g.setAttribute('position',attr);
+    const dots=new T.Points(g,new T.PointsMaterial({size:.075,color:0xffffff,transparent:true,depthWrite:false}));dots.frustumCulled=false;dots.renderOrder=5;group.add(dots);
+  }
+  return {attr,lines:paths,arrowCount};
 }
+const units={speed:'m/s',q:'s⁻²',vorticity:'s⁻¹',temperature:'°C',humidity:'% RH',co2:'ppm'};
+function legend(){
+  const key=scalarKey(),[lo,hi]=limits[key];
+  el('scaleMin').value=lo;el('scaleMax').value=hi;el('scaleError').textContent='';
+  el('speedPreset').hidden=key!=='speed';
+  const fmt=v=>String(+v.toPrecision(5));
+  el('scale009').textContent=fmt(lo)+' to '+fmt(hi)+' '+units[key]+'. Values outside this range use the end colours.'+(key==='speed'?' Maximum indoor air speed: '+configs.domains.speed[1].toFixed(2)+' m/s.':'');
+  document.querySelector('.ramp').style.background=key==='q'?'linear-gradient(90deg,#2e538f,#f8f7f1,#a63338)':key==='vorticity'?'linear-gradient(90deg,#f8f6fd,#9e94ca,#40266b)':'';
+}
+function applyLimits(){
+  const a=el('scaleMin').valueAsNumber,b=el('scaleMax').valueAsNumber;
+  if(!Number.isFinite(a)||!Number.isFinite(b)||a>=b){
+    el('scaleError').textContent='Enter a minimum below the maximum.';return;
+  }
+  limits[scalarKey()]=[a,b];ventilationLayer();
+}
+el('scaleForm').onsubmit=e=>{e.preventDefault();applyLimits();};
+el('scaleReset').onclick=()=>{limits[scalarKey()]=[...configs.bounds[scalarKey()]];ventilationLayer();};
+el('speedPreset').onclick=()=>{limits.speed=[0,1];ventilationLayer();};
+for(const id of ['arrowToggle','lineToggle','density'])el(id).onchange=()=>{for(const axis of Object.keys(controlsFor))refresh(axis);};
 function drawSection(axis,index,key,data,texture){
   const spec=planeSpec(axis,index),group=new T.Group();
   texture.colorSpace=T.SRGBColorSpace;texture.minFilter=T.NearestFilter;texture.magFilter=T.NearestFilter;texture.generateMipmaps=false;
@@ -318,12 +437,12 @@ function drawSection(axis,index,key,data,texture){
   }));
   patch.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(spec.a,spec.b,spec.n));
   patch.position.set(...spec.point(spec.a0+width/2,spec.b0+height/2));patch.renderOrder=1;group.add(patch);
-  const attr=key==='velocity'?makeVectors(data,spec,group):null;
-  scene.add(group);planes[axis]={group,index,key,spec,attr,lines:attr?data.lines:[],phase:-1};
+  const marks=makeVectors(data,spec,group,axis!=='h');
+  scene.add(group);planes[axis]={group,index,key,spec,...marks,phase:-1};
 }
 function publishState(){
   if(sideActive)updateSide();
-  surveyHealth.sections=Object.fromEntries(Object.entries(planes).map(([axis,p])=>[axis,[p.index,p.key,p.lines.length]]));
+  surveyHealth.sections=Object.fromEntries(Object.entries(planes).map(([axis,p])=>[axis,[p.index,p.key,p.lines.length,p.arrowCount]]));
   surveyHealth.streamlines=Object.values(planes).reduce((v,p)=>v+p.lines.length,0);
 }
 async function refresh(axis){
@@ -333,7 +452,7 @@ async function refresh(axis){
     const data=await loadSection(axis+'-'+index);
     if(token!==counters[axis])return;
     const key=mode==='velocity'?'speed':mode;
-    const tex=await new T.TextureLoader().loadAsync('data:image/png;base64,'+data.images[key]);
+    const tex=colourTexture(data,key,planeSpec(axis,index));
     if(token!==counters[axis]){tex.dispose();return;}
     disposePlane(axis);drawSection(axis,index,mode,data,tex);publishState();
   }catch(e){if(token===counters[axis]){surveyHealth.errors.push(String(e));el('message').textContent=String(e);}}
@@ -345,15 +464,6 @@ function animateVentilation(time){
     p.phase=phase;p.lines.forEach((line,i)=>p.attr.setXYZ(i,...p.spec.point(...line[(phase+i*17)%line.length],.014)));
     p.attr.needsUpdate=true;
   }
-}
-function legend(){
-  const m=el('layer009').value,k=m==='velocity'?'speed':m,[lo,hi]=configs.bounds[k];
-  const units={speed:'m/s',q:'s⁻²',vorticity:'s⁻¹',temperature:'°C',humidity:'% RH',co2:'ppm'};
-  const d=(k==='q'||k==='vorticity')?4:2;
-  el('scale009').textContent=lo.toFixed(d)+' to '+hi.toFixed(d)+' '+units[k]+
-    (k==='q'?' · symmetric |Q| P99. Blue: strain dominates. Red: rotation dominates.':k==='vorticity'?' · P99 of vorticity magnitude.':k==='speed'?' · 95th percentile of the original seven slices. Faster cells share the end colour.':' · original seven-slice colour limits. Values outside the scale use its end colours.');
-  document.querySelector('.ramp').style.background=k==='q'?'linear-gradient(90deg,#2e538f,#f8f7f1,#a63338)':k==='vorticity'?'linear-gradient(90deg,#f8f6fd,#9e94ca,#40266b)':'';
-  el('vectorNote').hidden=m!=='velocity';
 }
 function ventilationLayer(){legend();for(const axis of Object.keys(controlsFor))refresh(axis);}
 for(const [axis,c] of Object.entries(controlsFor)){
@@ -393,7 +503,7 @@ function appendProfile(axis,section){
   const x=39,y=4,h=zCount*4,top=centre(z0,zMin)+zCount*step-step/2;
   add('rect',{x,y,width:512,height:h,fill:'#e6e8dd',stroke:'#899b92'});
   const patch=section.group.children[0];
-  add('image',{x,y,width:512,height:h,href:patch.material.map.image.src,preserveAspectRatio:'none'});
+  add('image',{x,y,width:512,height:h,href:patch.material.map.image.toDataURL(),preserveAspectRatio:'none'});
   for(const val of [0.5,1.5,2.5,3.5]){
     const yy=y+(top-val)*4/step;
     add('line',{x1:x-4,y1:yy,x2:x,y2:yy,stroke:'#5a7069'});
