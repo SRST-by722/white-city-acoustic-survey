@@ -1,4 +1,3 @@
-Select a field, then enable any combination of horizontal, east–west and north–south sections. Release a slider to load its slice. Side view shows the vertical section up close and its full profile with a height axis. The profile exaggerates height fourfold; the 3D view uses physical proportions. Air velocity shows planar arrows and streamlines; air speed uses the magnitude of all three components.
-Play replays the eight scheduled aircraft. Use View or Survey round for a closer look. The occupancy and ventilation snapshot are fixed as the office animation plays.
-On narrow screens expand the White City control panel.
-The acoustics link opens the earlier test-field result with its own routes. The demo-008 recording linked in the README shows that earlier survey.
+Select Time or Play times to compare six supplied snapshots at common colour limits. Enable any combination of horizontal, east–west and north–south planes. Release a position slider to load the slice. If needed, the label gives the nearest retained coordinate. Side view includes a 2D profile with a fourfold vertical scale. The 3D scene uses physical proportions.
+
+The separate flight playback follows routes derived from the 20 min flow. On a narrow screen expand the panel for the time control. The acoustics page uses the earlier test field.

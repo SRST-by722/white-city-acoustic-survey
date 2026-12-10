@@ -1,1 +1,1 @@
-Open index.html in Safari or Chrome. Choose a field and drag the height slider, or turn on either vertical section and select Side view. Press Play to follow the simulated flights. The acoustics link opens the earlier test-field reconstruction.
+Open index.html in Safari or Chrome with the data directory beside it. Choose a time, field and planes, or use Play times to loop. The flight replay has a separate play button.

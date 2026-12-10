@@ -1,7 +1,7 @@
 # White City office ventilation survey
 
-Explore a single ventilation simulation snapshot from Boyang Chen in Yueyan Li’s concept office. Choose from 33 heights or open an east–west or north–south section. The three planes share a colour scale for each field. Alongside airflow, air speed, temperature, relative humidity and CO₂, you can view Q and vorticity magnitude calculated from the velocity snapshot. Press Play to follow eight simulated aircraft on routes calculated using the snapshot. The 21 doors are assumed open.
+Explore Boyang Chen’s six ventilation snapshots in Yueyan Li’s concept office. Open index.html and use Time or Play times to compare the fields from 5 to 20 minutes. Colour limits stay the same across times. All three planes support arrows, streamlines, Q and vorticity. At 20 minutes all 33 heights and all vertical positions are available. Earlier times retain 20 heights and selected vertical sections; each slice uses the original 0.11 m grid.
 
-The separate acoustics page shows the earlier test-field survey and its reconstruction from simulated sound travel times. Three.js is distributed under the MIT license.
+The individual walking clock is independent of simulation time. The eight simulated aircraft use routes calculated from the 20-minute velocity field. Doors are assumed open. The separate acoustics page shows the earlier test-field reconstruction. Three.js uses the MIT licence.
 
 [Open the ventilation survey](https://srst-by722.github.io/white-city-acoustic-survey/) · [Explore the acoustic reconstruction](acoustics.html) · [Meeting guide](CONFERENCE-GUIDE.txt) · [Download the earlier acoustic survey recording](https://github.com/SRST-by722/white-city-acoustic-survey/releases/download/demo-008/White-City-floor-acoustic-survey-1080p.mp4)
