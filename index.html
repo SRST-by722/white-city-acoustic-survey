@@ -28,7 +28,7 @@ footer{padding:.55rem .85rem;margin:0 6px 5px}#clock{font-variant-numeric:tabula
 <p>Neural Physics simulation (Boyang Chen), snapshot 040000. Occupants in the snapshot are at 2 s. The fields stay fixed during the flight replay.</p>
 <section class="controls"><label>View <select id="view"><option value="">Whole floor</option></select></label>
 <label class="round-choice">Survey round <select id="round"><option value="">Choose a round</option></select></label></section>
-<section class="controls"><label>Layer <select id="layer009"><option value="velocity">Air velocity</option><option value="speed">Air speed</option><option value="temperature">Temperature</option><option value="humidity">Relative humidity</option><option value="co2">CO₂</option><option value="q">Q criterion</option><option value="vorticity">Vorticity magnitude</option></select></label><div class="marks"><label><input id="arrowToggle" type="checkbox" checked> Arrows</label><label><input id="lineToggle" type="checkbox" checked> Streamlines</label></div><label>Arrow spacing <select id="density"><option value="original">Original · about 1.9 m</option><option selected value="medium">Medium · 0.9 m</option><option value="dense">Dense · 0.45 m</option></select></label><form id="scaleForm"><div class="rangeInputs"><label>Minimum <input id="scaleMin" type="number" required step="any"></label><label>Maximum <input id="scaleMax" type="number" required step="any"></label></div><div class="rangeActions"><button>Apply</button><button id="scaleReset" type="button">Reset</button><button id="speedPreset" type="button">0–1.0 m/s</button></div><output id="scaleError" role="status"></output></form><div class="slice-control"><label><input id="horizontalOn" type="checkbox" checked> Horizontal · height</label><div><input id="height009" type="range" aria-label="Horizontal · height"><output id="horizontalValue" for="height009"></output></div></div><div class="slice-control"><label><input id="eastWestOn" type="checkbox" > East–west · north position</label><div><input id="northPos" type="range" aria-label="East–west · north position"><output id="northValue" for="northPos"></output></div></div><div class="slice-control"><label><input id="northSouthOn" type="checkbox" > North–south · east position</label><div><input id="eastPos" type="range" aria-label="North–south · east position"><output id="eastValue" for="eastPos"></output></div></div><button type="button" id="sideCut">Side view</button></section><div class="ramp"></div><p>Slice heights are cell centres relative to the model datum. Floor height is uncertain by one cell (0.11 m).</p><p>One snapshot (step 40000; occupants at 2 s) shows the spatial temperature profile, not how stratification builds up over time. Air temperature in this snapshot spans about 20.00–20.18 °C.</p><p>We calculated Q and vorticity magnitude from Boyang Chen’s velocity snapshot. Centred differences use air cells with six air neighbours, excluding walls and people. The same colour limits apply in all three planes.</p><p id="scale009"></p><p id="vectorNote">Arrows and streamlines follow the velocity projected onto each plane. For this single, fixed snapshot, streaklines and streamlines coincide; tracer motion shows direction only.</p><p><a href="acoustics.html">Acoustic reconstruction · earlier test field</a></p><details><summary>Results and assumptions</summary><div id="metrics"></div></details></details>
+<section class="controls"><label>Layer <select id="layer009"><option value="velocity">Air velocity</option><option value="speed">Air speed</option><option value="temperature">Temperature</option><option value="humidity">Relative humidity</option><option value="co2">CO₂</option><option value="q">Q criterion</option><option value="vorticity">Vorticity magnitude</option></select></label><div class="marks"><label><input id="arrowToggle" type="checkbox" checked> Arrows</label><label><input id="lineToggle" type="checkbox" checked> Streamlines</label></div><label>Arrow spacing <select id="density"><option value="original">Original · about 1.9 m</option><option selected value="medium">Medium · 0.9 m</option><option value="dense">Dense · 0.45 m</option></select></label><form id="scaleForm"><div class="rangeInputs"><label>Minimum <input id="scaleMin" type="number" required step="any"></label><label>Maximum <input id="scaleMax" type="number" required step="any"></label></div><div class="rangeActions"><button>Apply</button><button id="scaleReset" type="button">Reset</button><button id="speedPreset" type="button">0–1.0 m/s</button></div><output id="scaleError" role="status"></output></form><div class="slice-control"><label><input id="horizontalOn" type="checkbox" checked> Horizontal · height</label><div><input id="height009" type="range" aria-label="Horizontal · height"><output id="horizontalValue" for="height009"></output></div></div><div class="slice-control"><label><input id="eastWestOn" type="checkbox" > East–west · north position</label><div><input id="northPos" type="range" aria-label="East–west · north position"><output id="northValue" for="northPos"></output></div></div><div class="slice-control"><label><input id="northSouthOn" type="checkbox" > North–south · east position</label><div><input id="eastPos" type="range" aria-label="North–south · east position"><output id="eastValue" for="eastPos"></output></div></div><button type="button" id="sideCut">Side view</button><div id="sectionStatus" role="status" aria-live="polite"></div></section><div class="ramp"></div><p>Slice heights are cell centres relative to the model datum. Floor height is uncertain by one cell (0.11 m).</p><p>One snapshot (step 40000; occupants at 2 s) shows the spatial temperature profile, not how stratification builds up over time. Air temperature in this snapshot spans about 20.00–20.18 °C.</p><p>We calculated Q and vorticity magnitude from Boyang Chen’s velocity snapshot. Centred differences use air cells with six air neighbours, excluding walls and people. The same colour limits apply in all three planes.</p><p id="scale009"></p><p id="vectorNote">Arrows and streamlines follow the velocity projected onto each plane. For this single, fixed snapshot, streaklines and streamlines coincide; tracer motion shows direction only.</p><p><a href="acoustics.html">Acoustic reconstruction · earlier test field</a></p><details><summary>Results and assumptions</summary><div id="metrics"></div></details></details>
 <output id="message" role="status">Opening office…</output></div>
 <div><aside id="uncertainty" hidden><strong id="errorHeading"></strong><p id="idealError"></p><p id="perturbedError"></p></aside><footer class="controls"><button id="play" disabled>Play</button><label>Speed <select id="speed"><option>1×</option><option selected>3×</option><option>5×</option></select></label><input id="timeline" type="range" min="0" value="0" step="0.05" aria-label="Survey time"><output id="clock">00:00</output><output id="fleet"></output></footer></div></main>
 <script>
@@ -445,17 +445,35 @@ function publishState(){
   surveyHealth.sections=Object.fromEntries(Object.entries(planes).map(([axis,p])=>[axis,[p.index,p.key,p.lines.length,p.arrowCount]]));
   surveyHealth.streamlines=Object.values(planes).reduce((v,p)=>v+p.lines.length,0);
 }
+const sectionNotes = new Map();
+function sectionNote(axis, note) {
+  if(axis === 'h') return;
+  if(note) sectionNotes.set(axis, note);
+  else sectionNotes.delete(axis);
+  el('sectionStatus').textContent = [...sectionNotes.values()].join(' ');
+}
 async function refresh(axis){
   const token=++counters[axis],control=controlsFor[axis],index=Number(el(control.slider).value),mode=el('layer009').value;
-  if(!el(control.toggle).checked){disposePlane(axis);publishState();return;}
+  if(!el(control.toggle).checked){sectionNote(axis,'');disposePlane(axis);publishState();return;}
+  const direction = axis === 'ew' ? 'East–west' : 'North–south';
+  const position = centre(control.origin,index).toFixed(2)+' m';
+  sectionNote(axis, 'Loading '+direction+' at '+position+'…'+(planes[axis]?' Previous section still shown.':''));
   try{
     const data=await loadSection(axis+'-'+index);
     if(token!==counters[axis])return;
     const key=mode==='velocity'?'speed':mode;
     const tex=colourTexture(data,key,planeSpec(axis,index));
     if(token!==counters[axis]){tex.dispose();return;}
-    disposePlane(axis);drawSection(axis,index,mode,data,tex);publishState();
-  }catch(e){if(token===counters[axis]){surveyHealth.errors.push(String(e));el('message').textContent=String(e);}}
+    disposePlane(axis);drawSection(axis,index,mode,data,tex);
+    let note='';
+    if(axis!=='h'){
+      const values=data.scalars[key];
+      let valid=0;
+      for(const v of values) if(v!==65535) valid++;
+      if(valid < values.length*.01) note=direction+' at '+position+': less than 1% of this section has values. Move toward the middle to see more.';
+    }
+    sectionNote(axis,note);publishState();
+  }catch(e){if(token===counters[axis]){surveyHealth.errors.push(String(e));el('message').textContent=String(e);sectionNote(axis,direction+' could not load. Turn this section off and on to retry.');}}
 }
 function animateVentilation(time){
   const phase=Math.floor(time*9);
@@ -490,8 +508,8 @@ function stopSide(){
 }
 function appendProfile(axis,section){
   const figure=document.createElement('figure'),caption=document.createElement('figcaption');
-  const ew=axis==='ew',field=section.key==='velocity'?'Air speed shading':el('layer009').selectedOptions[0].text;
-  caption.textContent=(ew?'East–west':'North–south')+' · '+field+' · vertical scale ×4';
+  const ew=axis==='ew',field=section.key==='velocity'?'Air speed shading':[...el('layer009').options].find(option=>option.value===section.key).text;
+  caption.textContent=(ew?'East–west':'North–south')+' · '+field+' · '+centre(controlsFor[axis].origin,section.index).toFixed(2)+' m · vertical scale ×4';
   figure.append(caption);
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
   svg.setAttribute('viewBox','0 0 567 157');svg.setAttribute('aria-label',caption.textContent);
@@ -520,7 +538,8 @@ function appendProfile(axis,section){
 function updateSide(){
   const ew=el('eastWestOn').checked,ns=el('northSouthOn').checked;
   if(!ew&&!ns){stopSide();return;}
-  const east=centre(east0,+el('eastPos').value),north=centre(north0,+el('northPos').value);
+  const east=centre(east0,ns?(planes.ns?.index??+el('eastPos').value):controlsFor.ns.initial);
+  const north=centre(north0,ew?(planes.ew?.index??+el('northPos').value):controlsFor.ew.initial);
   const cuts=[];
   // Three.js clips the negative half-space. Keep geometry behind each selected cut.
   if(ew)cuts.push(new T.Plane(new T.Vector3(0,0,-1),-north-.012));
