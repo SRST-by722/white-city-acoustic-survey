@@ -1,7 +1,7 @@
-# White City office acoustic survey
+# White City office ventilation survey
 
-Eight palm-sized aircraft fly through the corridors and rooms of a concept office designed by Yueyan Li. Press Play to follow the survey and compare the prescribed temperature and airflow with estimates from simulated sound travel times. The map shows estimates only where sound paths provide enough coverage.
+Explore a single ventilation simulation snapshot from Boyang Chen in Yueyan Li’s concept office. Choose a height to view airflow, air speed, temperature, relative humidity or CO₂. Press Play to follow eight simulated aircraft on routes calculated using the snapshot. The 21 doors are assumed open.
 
-The office layout, open doors, people, flights and acoustic measurements are illustrative. This version uses a coverage-first scheduler, WavePde for wind-aware routes and sound propagation, and illustrative temperature and airflow fields. Three.js is distributed under the MIT license.
+The separate acoustics page shows the earlier test-field survey and its reconstruction from simulated sound travel times. Three.js is distributed under the MIT license.
 
-[Open the survey](https://srst-by722.github.io/white-city-acoustic-survey/) · [Meeting guide](CONFERENCE-GUIDE.txt) · [Download the 1080p recording](https://github.com/SRST-by722/white-city-acoustic-survey/releases/download/demo-008/White-City-floor-acoustic-survey-1080p.mp4)
+[Open the ventilation survey](https://srst-by722.github.io/white-city-acoustic-survey/) · [Explore the acoustic reconstruction](acoustics.html) · [Meeting guide](CONFERENCE-GUIDE.txt) · [Download the earlier acoustic survey recording](https://github.com/SRST-by722/white-city-acoustic-survey/releases/download/demo-008/White-City-floor-acoustic-survey-1080p.mp4)

@@ -1,29 +1,4 @@
-WHITE CITY | WHOLE-FLOOR ACOUSTIC SURVEY
-008 local review copy for the Westminster presentation
-
-Unzip the whole folder. Open index.html in Safari or Chrome and press Play.
-For a quick demonstration, open the MP4 in the same folder. Both work offline.
-
-Movie time     What to show
-00:04          The aircraft exchange simulated pulses while flying down the corridor.
-00:50          Follow an aircraft through the first open doorway. The room survey starts at 00:55.
-01:00          A second doorway and room. The doors are assumed open in the model.
-01:17          The prescribed temperature used to generate the simulated observations.
-01:23          Temperature estimated from the reciprocal sound travel times.
-01:30          Error at 2.6 m: exact positions and timing versus uncertain positions and timing.
-01:42          The error comparison at 2.1 m.
-01:48          Estimated horizontal airflow.
-
-Eight palm-sized aircraft fly in a concept office by Yueyan Li. WavePde computes
-wind-aware routes and simulates the sound pulses. Measurements are kept only
-for pairs with an unobstructed view and usable signals in both directions.
-The recorded survey uses a local coverage-first scheduler and an illustrative
-temperature and airflow field. All flights and acoustic measurements are simulated.
-
-The sound paths cover about 49 m of the 51.3 m main corridor (95–96%), with a difference of about 0.6 m depending on whether a path crossing a corner is projected onto both adjoining segments or only onto the nearest one.
-We identify the first arrival by its expected arrival time, and in about one in six simulated traces this peak is weaker than a later one, making it harder to identify in real measurements. Estimating
-temperature and airflow locally also needs paths crossing from different
-directions. Only 2 of 436 air cells at 2.1 m and 10 of 436 at 2.6 m meet that
-test. Outside the qualifying cells, too few sound paths cross to support an estimate, so those areas are blank on the map and no values should be quoted for them.
-
-At 2.6 m, nominal temperature RMSE is 0.016 °C on ten cells. With 10 µs timing jitter and 1 or 2 cm position uncertainty, the median rises to 0.77 and 1.47 °C, respectively (30 simulations per setting).
+Use Layer and Height for Boyang Chen's single ventilation snapshot. Air velocity shows planar arrows and streamlines; air speed uses the magnitude of all three components.
+Play replays the eight scheduled aircraft. Use View or Survey round for a closer look. The occupancy and ventilation snapshot are fixed as the office animation plays.
+On narrow screens expand the White City control panel.
+The acoustics link opens the earlier test-field result with its own routes. The demo-008 recording linked in the README shows that earlier survey.

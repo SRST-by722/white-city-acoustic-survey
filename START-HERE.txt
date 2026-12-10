@@ -1,1 +1,1 @@
-Open index.html in Safari or Chrome. Press Play for the survey. Choose a round to jump to a moving formation or a room. View can follow an aircraft; drag to rotate. Everything runs from this folder.
+Open index.html in Safari or Chrome. Choose a ventilation layer and height, then press Play to follow the simulated flights. The acoustics link opens the earlier test-field reconstruction.
